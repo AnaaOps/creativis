@@ -1,0 +1,14 @@
+{
+  "components/Canvas/FabricCanvas.tsx -> fabric": {
+    "id": "components/Canvas/FabricCanvas.tsx -> fabric",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_fabric_dist_fabric_js.js"
+    ]
+  },
+  "components/Canvas/index.tsx -> ./FabricCanvas": {
+    "id": "components/Canvas/index.tsx -> ./FabricCanvas",
+    "files": [
+      "static/chunks/_app-pages-browser_components_Canvas_FabricCanvas_tsx.js"
+    ]
+  }
+}
