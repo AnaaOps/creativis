@@ -2,12 +2,12 @@
 import { useDesignStore } from "@/store/designStore";
 
 const STYLES = [
-  { id: "Bold", icon: "⚡", desc: "High contrast, strong typography" },
-  { id: "Minimal", icon: "◻", desc: "Clean, whitespace-forward" },
-  { id: "Luxury", icon: "◆", desc: "Premium, sophisticated feel" },
-  { id: "Playful", icon: "✿", desc: "Fun, colorful, energetic" },
-  { id: "Corporate", icon: "▣", desc: "Professional, trustworthy" },
-  { id: "Retro", icon: "◕", desc: "Vintage, nostalgic aesthetic" },
+  { id: "Bold", icon: "⚡", desc: "High contrast & strong type" },
+  { id: "Minimal", icon: "◻", desc: "Clean with whitespace" },
+  { id: "Luxury", icon: "◆", desc: "Premium & sophisticated" },
+  { id: "Playful", icon: "✿", desc: "Fun & colorful" },
+  { id: "Corporate", icon: "▣", desc: "Professional & trustworthy" },
+  { id: "Retro", icon: "◕", desc: "Vintage & nostalgic" },
 ];
 
 export default function StepStyle() {
@@ -15,53 +15,58 @@ export default function StepStyle() {
 
   return (
     <div>
-      <div style={{ fontSize: 20, fontWeight: 800, color: "#111", marginBottom: 6 }}>
-        Choose a design style
-      </div>
-      <div style={{ fontSize: 14, color: "#888", marginBottom: 24 }}>
+      <div style={{ fontSize: 22, fontWeight: 800, color: "var(--dark-green)",
+        marginBottom: 4 }}>Choose a design style</div>
+      <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 28 }}>
         This shapes the overall visual direction of your designs.
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
-        gap: 12, marginBottom: 32 }}>
-        {STYLES.map((s) => (
-          <div key={s.id} onClick={() => setStyle(s.id)}
-            style={{ padding: "18px 14px", borderRadius: 12, cursor: "pointer",
-              border: "2px solid " + (style === s.id ? "#6C47FF" : "#eee"),
-              background: style === s.id ? "#EEE9FF" : "#fafafa",
-              textAlign: "center", transition: "all 0.15s",
-              transform: style === s.id ? "translateY(-2px)" : "none",
-              boxShadow: style === s.id
-                ? "0 4px 16px rgba(108,71,255,0.15)" : "none" }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>{s.icon}</div>
-            <div style={{ fontSize: 13, fontWeight: 700,
-              color: style === s.id ? "#6C47FF" : "#333" }}>
-              {s.id}
+        gap: 12, marginBottom: 36 }}>
+        {STYLES.map((s) => {
+          const isSel = style === s.id;
+          return (
+            <div key={s.id} onClick={() => setStyle(s.id)}
+              style={{ padding: "20px 14px", borderRadius: 14, cursor: "pointer",
+                border: "2px solid " + (isSel ? "var(--dark-green)" : "rgba(10,51,35,0.1)"),
+                background: isSel ? "var(--dark-green)" : "#FAFAF2",
+                textAlign: "center", transition: "all 0.18s",
+                transform: isSel ? "translateY(-3px)" : "none",
+                boxShadow: isSel ? "0 6px 20px rgba(10,51,35,0.2)" : "none" }}>
+              <div style={{ fontSize: 30, marginBottom: 10 }}>{s.icon}</div>
+              <div style={{ fontSize: 13, fontWeight: 700,
+                color: isSel ? "var(--beige)" : "var(--dark-green)" }}>
+                {s.id}
+              </div>
+              <div style={{ fontSize: 11, color: isSel ? "rgba(247,244,213,0.7)"
+                : "var(--muted)", marginTop: 5, lineHeight: 1.4 }}>
+                {s.desc}
+              </div>
             </div>
-            <div style={{ fontSize: 11, color: "#999", marginTop: 4, lineHeight: 1.4 }}>
-              {s.desc}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div style={{ display: "flex", gap: 10 }}>
-        <button onClick={() => setWizardStep(1)}
-          style={backBtn}>← Back</button>
-        <button onClick={() => setWizardStep(3)}
-          style={fwdBtn}>Next: Pick Colors →</button>
+        <button onClick={() => setWizardStep(1)} style={backBtn}>← Back</button>
+        <button onClick={() => setWizardStep(3)} style={fwdBtn}>
+          Next: Pick Colors →
+        </button>
       </div>
     </div>
   );
 }
 
 const backBtn: React.CSSProperties = {
-  flex: 1, background: "#fff", color: "#6C47FF",
-  border: "1.5px solid #6C47FF", borderRadius: 10, padding: "13px",
+  flex: 1, background: "transparent",
+  color: "var(--dark-green)" as any,
+  border: "2px solid var(--dark-green)" as any,
+  borderRadius: 12, padding: "13px",
   fontSize: 14, fontWeight: 600, cursor: "pointer",
 };
 const fwdBtn: React.CSSProperties = {
-  flex: 2, background: "#6C47FF", color: "#fff",
-  border: "none", borderRadius: 10, padding: "13px",
+  flex: 2, background: "var(--dark-green)" as any,
+  color: "var(--beige)" as any,
+  border: "none", borderRadius: 12, padding: "13px",
   fontSize: 14, fontWeight: 700, cursor: "pointer",
 };

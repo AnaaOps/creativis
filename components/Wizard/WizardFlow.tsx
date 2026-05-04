@@ -11,25 +11,29 @@ export default function WizardFlow() {
   const { wizardStep, setWizardStep } = useDesignStore();
 
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 24px" }}>
-      <div style={{ textAlign: "center", marginBottom: 48 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, color: "#6C47FF",
-          background: "#EEE9FF", padding: "4px 14px", borderRadius: 20,
-          display: "inline-block", marginBottom: 16 }}>
+    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 24px" }}>
+      {/* Hero */}
+      <div style={{ textAlign: "center", marginBottom: 52 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "var(--midnight)",
+          background: "rgba(16,86,102,0.1)", padding: "5px 16px", borderRadius: 20,
+          display: "inline-block", marginBottom: 18, letterSpacing: "0.08em",
+          textTransform: "uppercase" }}>
           AI-Powered Design Studio
         </div>
-        <h1 style={{ fontSize: 40, fontWeight: 900, color: "#111",
-          margin: "0 0 12px", lineHeight: 1.15, letterSpacing: -1 }}>
-          Create stunning designs<br />in seconds
+        <h1 style={{ fontSize: 44, fontWeight: 900, color: "var(--dark-green)",
+          margin: "0 0 14px", lineHeight: 1.1, letterSpacing: -1.5 }}>
+          Create stunning designs<br />
+          <span style={{ color: "var(--moss-green)" }}>in seconds</span>
         </h1>
-        <p style={{ fontSize: 16, color: "#666", margin: 0, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 16, color: "var(--muted)", margin: 0, lineHeight: 1.7 }}>
           Describe your idea, pick your style, and let AI generate<br />
           professional marketing creatives instantly.
         </p>
       </div>
 
+      {/* Stepper */}
       <div style={{ display: "flex", alignItems: "center",
-        justifyContent: "center", marginBottom: 40 }}>
+        justifyContent: "center", marginBottom: 44 }}>
         {STEPS.map((step, i) => {
           const num = i + 1;
           const isActive = wizardStep === num;
@@ -38,38 +42,41 @@ export default function WizardFlow() {
             <div key={step} style={{ display: "flex", alignItems: "center" }}>
               <div onClick={() => isDone && setWizardStep(num)}
                 style={{ display: "flex", flexDirection: "column",
-                  alignItems: "center", gap: 6,
+                  alignItems: "center", gap: 7,
                   cursor: isDone ? "pointer" : "default" }}>
                 <div style={{
-                  width: 36, height: 36, borderRadius: "50%",
+                  width: 38, height: 38, borderRadius: "50%",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 14, fontWeight: 700,
-                  background: isDone || isActive ? "#6C47FF" : "#f0f0f0",
-                  color: isDone || isActive ? "#fff" : "#aaa",
-                  border: isActive ? "3px solid #c5b8ff" : "3px solid transparent",
-                  transition: "all 0.2s",
+                  fontSize: 14, fontWeight: 800,
+                  background: isDone ? "var(--moss-green)"
+                    : isActive ? "var(--dark-green)" : "rgba(10,51,35,0.08)",
+                  color: isDone || isActive ? "var(--beige)" : "var(--muted)",
+                  border: isActive ? "3px solid var(--moss-green)" : "3px solid transparent",
+                  transition: "all 0.25s",
                 }}>
                   {isDone ? "✓" : num}
                 </div>
-                <div style={{ fontSize: 11, fontWeight: isActive ? 700 : 400,
-                  color: isActive ? "#6C47FF" : isDone ? "#333" : "#aaa" }}>
+                <div style={{ fontSize: 11, fontWeight: isActive ? 700 : 500,
+                  color: isActive ? "var(--dark-green)"
+                    : isDone ? "var(--moss-green)" : "var(--muted)" }}>
                   {step}
                 </div>
               </div>
               {i < STEPS.length - 1 && (
-                <div style={{ width: 60, height: 2, margin: "0 8px",
-                  marginBottom: 22,
-                  background: wizardStep > num ? "#6C47FF" : "#eee",
-                  transition: "background 0.3s" }} />
+                <div style={{ width: 64, height: 2, margin: "0 10px",
+                  marginBottom: 26,
+                  background: wizardStep > num ? "var(--moss-green)" : "rgba(10,51,35,0.1)",
+                  borderRadius: 2, transition: "background 0.3s" }} />
               )}
             </div>
           );
         })}
       </div>
 
-      <div style={{ background: "#fff", borderRadius: 16,
-        border: "1px solid #eee", padding: 32,
-        boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}>
+      {/* Card */}
+      <div style={{ background: "var(--card)", borderRadius: 20,
+        border: "1px solid var(--border)", padding: 36,
+        boxShadow: "0 8px 40px rgba(10,51,35,0.08)" }}>
         {wizardStep === 1 && <StepPrompt />}
         {wizardStep === 2 && <StepStyle />}
         {wizardStep === 3 && <StepColors />}

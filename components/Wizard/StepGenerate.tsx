@@ -31,15 +31,17 @@ export default function StepGenerate() {
 
   return (
     <div>
-      <div style={{ fontSize: 20, fontWeight: 800, color: "#111", marginBottom: 6 }}>
-        Ready to generate
+      <div style={{ fontSize: 22, fontWeight: 800, color: "var(--dark-green)",
+        marginBottom: 4 }}>Ready to generate</div>
+      <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 24 }}>
+        Review your brief and hit generate.
       </div>
 
-      <div style={{ background: "#f9f7ff", borderRadius: 12,
-        border: "1px solid #e8e2ff", padding: 20, marginBottom: 28 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "#6C47FF",
-          textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>
-          Your Design Brief
+      <div style={{ background: "rgba(10,51,35,0.04)", borderRadius: 14,
+        border: "1.5px solid rgba(10,51,35,0.1)", padding: 20, marginBottom: 24 }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "var(--moss-green)",
+          textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
+          Design Brief
         </div>
         {[
           { label: "Prompt", value: prompt },
@@ -47,23 +49,24 @@ export default function StepGenerate() {
           { label: "Style", value: style },
           { label: "Audience", value: audience },
         ].map(({ label, value }) => (
-          <div key={label} style={{ display: "flex", gap: 10,
+          <div key={label} style={{ display: "flex", gap: 12,
             marginBottom: 10, alignItems: "flex-start" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#999",
-              textTransform: "uppercase", width: 64, flexShrink: 0, marginTop: 1 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, color: "var(--muted)",
+              textTransform: "uppercase", width: 64, flexShrink: 0, marginTop: 2 }}>
               {label}
             </div>
-            <div style={{ fontSize: 13, color: "#333", lineHeight: 1.5 }}>{value}</div>
+            <div style={{ fontSize: 13, color: "var(--dark-green)",
+              lineHeight: 1.5 }}>{value}</div>
           </div>
         ))}
         {selectedColors && (
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#999",
+          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            <div style={{ fontSize: 10, fontWeight: 700, color: "var(--muted)",
               textTransform: "uppercase", width: 64 }}>Colors</div>
-            <div style={{ display: "flex", gap: 5 }}>
+            <div style={{ display: "flex", gap: 6 }}>
               {Object.values(selectedColors).map((c, i) => (
-                <div key={i} style={{ width: 20, height: 20, borderRadius: "50%",
-                  background: c, border: "1.5px solid #eee" }} />
+                <div key={i} style={{ width: 22, height: 22, borderRadius: "50%",
+                  background: c, border: "2px solid rgba(10,51,35,0.15)" }} />
               ))}
             </div>
           </div>
@@ -71,8 +74,8 @@ export default function StepGenerate() {
       </div>
 
       {error && (
-        <div style={{ background: "#fff5f5", color: "#cc2222", padding: "10px 14px",
-          borderRadius: 8, fontSize: 13, marginBottom: 16,
+        <div style={{ background: "#fff5f5", color: "#cc2222", padding: "12px 16px",
+          borderRadius: 10, fontSize: 13, marginBottom: 16,
           border: "1px solid #ffd0d0" }}>
           ⚠ {error}
         </div>
@@ -80,15 +83,13 @@ export default function StepGenerate() {
 
       {isGenerating && (
         <div style={{ marginBottom: 20 }}>
-          {[100, 70, 85].map((w, i) => (
-            <div key={i} style={{ height: 14, background: "#f0eeff",
-              borderRadius: 8, marginBottom: 10, width: w + "%",
-              animation: "pulse 1.5s ease-in-out infinite",
-              animationDelay: i * 0.2 + "s" }} />
+          {[100, 72, 88].map((w, i) => (
+            <div key={i} style={{ height: 12, background: "rgba(10,51,35,0.08)",
+              borderRadius: 6, marginBottom: 10, width: w + "%",
+              animation: `pulse 1.5s ease-in-out ${i * 0.2}s infinite` }} />
           ))}
-          <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}`}</style>
-          <div style={{ fontSize: 13, color: "#6C47FF", fontWeight: 600,
-            textAlign: "center", marginTop: 12 }}>
+          <div style={{ fontSize: 14, color: "var(--moss-green)", fontWeight: 600,
+            textAlign: "center", marginTop: 16 }}>
             AI is crafting your designs...
           </div>
         </div>
@@ -96,14 +97,16 @@ export default function StepGenerate() {
 
       <div style={{ display: "flex", gap: 10 }}>
         <button onClick={() => setWizardStep(3)} disabled={isGenerating}
-          style={{ flex: 1, background: "#fff", color: "#6C47FF",
-            border: "1.5px solid #6C47FF", borderRadius: 10, padding: "13px",
-            fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+          style={{ flex: 1, background: "transparent",
+            color: "var(--dark-green)", border: "2px solid var(--dark-green)",
+            borderRadius: 12, padding: "13px", fontSize: 14,
+            fontWeight: 600, cursor: "pointer" }}>
           ← Back
         </button>
         <button onClick={handleGenerate} disabled={isGenerating}
-          style={{ flex: 2, background: isGenerating ? "#b0a0f0" : "#6C47FF",
-            color: "#fff", border: "none", borderRadius: 10, padding: "13px",
+          style={{ flex: 2,
+            background: isGenerating ? "var(--muted)" : "var(--dark-green)",
+            color: "var(--beige)", border: "none", borderRadius: 12, padding: "13px",
             fontSize: 15, fontWeight: 700,
             cursor: isGenerating ? "not-allowed" : "pointer" }}>
           {isGenerating ? "⟳ Generating..." : "✦ Generate Designs"}
