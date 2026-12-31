@@ -1,11 +1,11 @@
 import Groq from "groq-sdk";
 import { DESIGN_SPEC_PROMPT } from "./prompts";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function generateWithGroq(prompt: string) {
+  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
   const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
+    model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
     messages: [
       {
         role: "system",

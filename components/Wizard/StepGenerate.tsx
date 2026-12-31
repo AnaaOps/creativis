@@ -1,4 +1,5 @@
 "use client";
+import { supabase } from "@/lib/supabase";
 import { useDesignStore } from "@/store/designStore";
 
 export default function StepGenerate() {
@@ -13,9 +14,10 @@ export default function StepGenerate() {
     setGenerating(true);
     setError(null);
     try {
+      const token = (await supabase?.auth.getSession())?.data.session?.access_token;
       const res = await fetch("/api/generate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token ?? ""}` },
         body: JSON.stringify({ prompt, format, style, audience, selectedColors }),
       });
       const data = await res.json();

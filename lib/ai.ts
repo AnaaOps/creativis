@@ -5,7 +5,7 @@ import { DESIGN_SPEC_PROMPT } from "./prompts";
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 async function generateWithGemini(prompt: string) {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-8b" });
+  const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || "gemini-flash-latest" });
   const result = await model.generateContent(
     DESIGN_SPEC_PROMPT + "\n\nUser request: " + prompt + "\n\nReturn ONLY valid JSON:"
   );
@@ -20,6 +20,7 @@ export async function generateDesign(prompt: string) {
     try {
       return await generateWithGemini(prompt);
     } catch (err2) {
+      console.error("Groq:", err, "Gemini:", err2);
       throw new Error("Both AI services failed. Please try again.");
     }
   }
@@ -106,9 +107,14 @@ export async function generateVariations(
     )
   );
 
-  return results
-    .filter((r) => r.status === "fulfilled")
-    .map((r, i) => ({
+  const ok = results
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => r.status === "fulfilled");
+  if (!ok.length) {
+    console.error((results[0] as PromiseRejectedResult).reason);
+    throw new Error("No designs generated. Check GROQ_API_KEY / GEMINI_API_KEY in .env.local and the terminal log.");
+  }
+  return ok.map(({ r, i }) => ({
       spec: (r as any).value,
       theme: VARIATION_CONFIGS[i]?.label || `Variation ${i + 1}`,
     }));

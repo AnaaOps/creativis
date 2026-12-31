@@ -11,26 +11,8 @@ export default function WizardFlow() {
   const { wizardStep, setWizardStep } = useDesignStore();
 
   return (
-    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 24px" }}>
-      {/* Hero */}
-      <div style={{ textAlign: "center", marginBottom: 52 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "var(--midnight)",
-          background: "rgba(16,86,102,0.1)", padding: "5px 16px", borderRadius: 20,
-          display: "inline-block", marginBottom: 18, letterSpacing: "0.08em",
-          textTransform: "uppercase" }}>
-          AI-Powered Design Studio
-        </div>
-        <h1 style={{ fontSize: 44, fontWeight: 900, color: "var(--dark-green)",
-          margin: "0 0 14px", lineHeight: 1.1, letterSpacing: -1.5 }}>
-          Create stunning designs<br />
-          <span style={{ color: "var(--moss-green)" }}>in seconds</span>
-        </h1>
-        <p style={{ fontSize: 16, color: "var(--muted)", margin: 0, lineHeight: 1.7 }}>
-          Describe your idea, pick your style, and let AI generate<br />
-          professional marketing creatives instantly.
-        </p>
-      </div>
-
+    <div style={{ maxWidth: 680, margin: "0 auto", padding: "40px 16px", position: "relative", zIndex: 1 }}>
+      <div className="panel" style={{ filter: "drop-shadow(0 30px 40px rgba(0,0,0,.35))" }}>
       {/* Stepper */}
       <div style={{ display: "flex", alignItems: "center",
         justifyContent: "center", marginBottom: 44 }}>
@@ -81,6 +63,7 @@ export default function WizardFlow() {
         {wizardStep === 2 && <StepStyle />}
         {wizardStep === 3 && <StepColors />}
         {wizardStep === 4 && <StepGenerate />}
+      </div>
       </div>
     </div>
   );
